@@ -1,0 +1,123 @@
+# config.py
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Bot Information
+BOT_NAME = os.getenv("BOT_NAME", "MixerBot").strip() or "MixerBot"
+BOT_VERSION = "3.0.0"
+
+# Database Path (shared with leech engine)
+DATABASE_PATH = os.getenv("DATABASE_PATH", "mixer.db").strip() or "mixer.db"
+
+# Telegram Bot Token (from @BotFather)
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+
+# Bot Owner Telegram ID (optional, for admin commands)
+OWNER_ID = os.getenv("OWNER_ID", "").strip()
+
+# Target website base URL
+BASE_URL = os.getenv("BASE_URL", "https://dropmms.com").strip().rstrip("/")
+
+# Default Category URL to monitor for auto-feed if not specified
+DEFAULT_CATEGORY_URL = os.getenv("DEFAULT_CATEGORY_URL", f"{BASE_URL}/forum/2-general/").strip()
+
+# Auto-feed background check interval in seconds (default: 900s = 15 minutes)
+FEED_CHECK_INTERVAL = int(os.getenv("FEED_CHECK_INTERVAL", "900"))
+
+# Streaming domains list
+_custom_domains = os.getenv("STREAMING_DOMAINS")
+if _custom_domains:
+    STREAMING_DOMAINS = [d.strip().lower() for d in _custom_domains.split(",") if d.strip()]
+else:
+    STREAMING_DOMAINS = [
+        # Streamtape & Mirrors
+        "streamtape",
+        "strtape",
+        "strcloud",
+        "strtpe",
+        "streamta.pe",
+        "tapecontent",
+        "shavetape",
+        "scloud.online",
+        "tapeadsenjoyer",
+        "watchadsontape",
+        "tapeblocker",
+        "adblockeronstape",
+        "advertape",
+        # LPlayGo / iPlayGo / LuluStream & Mirrors
+        "lplaygo",
+        "iplaygo",
+        "luluvido",
+        "luluvise",
+        "lulustream",
+        "luluvdo",
+        "playgo.",
+        "lplay.to",
+        # Vidara & Mirrors
+        "vidara",
+        # StreamFiles & Mirrors
+        "streamfile",
+        "streamfiles",
+        # ABStream & Mirrors
+        "abstream",
+        "abysscdn",
+        # Uqload & Mirrors
+        "uqload",
+        # StreamCash & Mirrors
+        "streamcash",
+        # Doodstream & Mirrors
+        "doodstream",
+        "dood.",
+        "ds2play",
+        "do0od",
+        "d000d",
+        "d0o0d",
+        # StreamWish & Mirrors
+        "streamwish",
+        "wishembed",
+        "wishfast",
+        "flaswish",
+        "swhoi",
+        "sfastwish",
+        "embedwish",
+        # FileLions & Mirrors
+        "filelions",
+        "lionembed",
+        # DropLoad, MixDrop, StreamRuby, Cloudfam
+        "dropload",
+        "mixdrop",
+        "mdzsmutpcvykb",
+        "streamruby",
+        "cloudfam",
+        "cloudfam.io",
+    ]
+
+# Message clean title max length
+MAX_TITLE_LENGTH = int(os.getenv("MAX_TITLE_LENGTH", "120"))
+
+# Max posts to fetch per forum page (DropMMS has 24-25 posts per page)
+MAX_POSTS_PER_FORUM = int(os.getenv("MAX_POSTS_PER_FORUM", "25"))
+
+# Telegram flood wait protection delay (seconds)
+POST_SEND_DELAY = float(os.getenv("POST_SEND_DELAY", "1.5"))
+
+# HTTP Request Timeout (seconds)
+REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "15"))
+
+# Default LiveCamRips link mode: "streaming" (default), "both", "page"
+DEFAULT_LIVECAM_LINK_MODE = os.getenv("DEFAULT_LIVECAM_LINK_MODE", "streaming").strip().lower()
+
+# Search Mode for Sites 1-4: "model" (default, LiveCam model profile search) or "video" (direct video keyword search)
+DEFAULT_SEARCH_MODE = os.getenv("SEARCH_MODE", "model").strip().lower()
+
+# Proxy configuration
+HTTP_PROXY = os.getenv("HTTP_PROXY", "").strip()
+HTTPS_PROXY = os.getenv("HTTPS_PROXY", "").strip()
+PROXIES = {}
+if HTTP_PROXY:
+    PROXIES["http"] = HTTP_PROXY
+if HTTPS_PROXY:
+    PROXIES["https"] = HTTPS_PROXY

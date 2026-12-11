@@ -1,0 +1,40 @@
+# Bot & Telegram MTProto
+python-telegram-bot>=22.0
+kurigram>=2.2.0
+kuricrypt>=0.1.0; sys_platform != 'win32'
+tgcrypto>=1.2.5; sys_platform != 'win32'
+
+# Scraping & Anti-Bot HTTP Clients
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+lxml>=5.0.0
+pillow>=10.0.0
+curl_cffi>=0.7.0
+cloudscraper>=1.2.71
+
+# Media Download & Extraction
+yt-dlp>=2024.10.0
+gallery-dl>=1.27.0
+playwright>=1.48.0
+pycryptodome>=3.20.0
+
+# Async Network, Aria2 RPC, Storage & Sorting
+aiohttp>=3.9.0
+aioaria2>=1.3.7
+aiodns>=3.2.0; sys_platform != 'win32'
+pycares>=4.4.0; sys_platform != 'win32'
+Brotli>=1.1.0
+aiofiles>=24.1.0
+aioshutil>=1.3
+aiosqlite>=0.20.0
+natsort>=8.4.0
+tenacity>=8.2.0
+psutil>=5.9.0
+python-dotenv>=1.0.0
+
+# Fast JSON & Cryptography
+orjson>=3.9.0
+cryptography>=41.0.0
+
+# Fast Event Loop on Unix/Colab (Auto-skipped on Windows)
+uvloop>=0.19.0; sys_platform != 'win32'
